@@ -1,7 +1,13 @@
 import { Poppins } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
 import 'remixicon/fonts/remixicon.css'
+
+
+
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
+
 
 
 const fontPoppins = Poppins ({
@@ -18,10 +24,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${fontPoppins.className} antialiased`}>
+    <html lang="en" className="scroll-smooth">
+      <body className={`${fontPoppins.className} antialiased`} id="beranda">
+        <ScrollToTop/>
         <Navbar/>
        <div className="container mx-auto px-4">{children}</div>
+       <Footer/>
 
       </body>
     </html>
